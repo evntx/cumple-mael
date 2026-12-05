@@ -1,0 +1,61 @@
+/* Variables y configuración temática PAW Patrol: La Dino Película */
+:root {
+  --font-display: 'Fredoka', sans-serif;
+  --font-body: 'Nunito', sans-serif;
+  --jungle-dark: #14532d;
+  --dino-orange: #ea580c;
+  --badge-gold: #facc15;
+}
+
+/* Prevención estricta de desbordamiento horizontal y fondo local */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  font-family: var(--font-body);
+}
+
+body {
+  background-color: #14532d;
+  background-image:
+    linear-gradient(to bottom, rgba(20, 83, 45, 0.55), rgba(6, 78, 59, 0.72)),
+    url('back-01.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Efecto de entrada y sombra tipo tarjeta coleccionable */
+.dino-card {
+  box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.38);
+  animation: cardAppear 0.65s ease-out both;
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Flotación suave para la insignia de 4 años */
+@keyframes floatBadge {
+  0%, 100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(2deg);
+  }
+}
+
+.animate-float {
+  animation: floatBadge 3.2s ease-in-out infinite;
+}
