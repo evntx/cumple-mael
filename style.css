@@ -57,7 +57,7 @@ body {
   }
 }
 
-/* Flotación suave para el logo SVG de Mael */
+/* Flotación suave para el logo PNG de Mael */
 @keyframes logoFloat {
   0%, 100% {
     transform: translateY(0px) rotate(-1deg);
@@ -67,6 +67,6 @@ body {
   }
 }
 
-.dino-logo-svg {
+.dino-logo-img {
   animation: logoFloat 4s ease-in-out infinite;
 }
