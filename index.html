@@ -36,7 +36,7 @@
   <!-- Contenedor principal estilo móvil centrado, sin recuadros de sección -->
   <main class="mx-auto flex min-h-screen w-full max-w-[480px] flex-col gap-9 px-5 py-12">
 
-    <!-- SECCIÓN 1: LOGOTIPO PNG LOCAL -->
+    <!-- SECCIÓN 1: PORTADA / HERO (LOGOTIPO PNG LOCAL) -->
     <section class="dino-section flex justify-center pt-2" aria-label="Logo Mael Cumple 4 Años">
       <img
         src="logo-mael.png"
@@ -91,4 +91,74 @@
       <div class="mt-4 grid grid-cols-2 gap-4 text-center">
         <div class="py-1">
           <p class="text-shadow-soft text-xs font-extrabold text-sky-200 uppercase">🎈 Llegada</p>
-          <p class
+          <p class="text-shadow-hero font-display mt-0.5 text-lg font-bold text-white">Desde 4:00 PM</p>
+          <p class="text-shadow-soft text-[11px] font-semibold text-emerald-100">Recepción y juegos</p>
+        </div>
+        <div class="py-1">
+          <p class="text-shadow-soft text-xs font-extrabold text-amber-300 uppercase">🍽️ Comida</p>
+          <p class="text-shadow-hero font-display mt-0.5 text-lg font-bold text-white">A partir 5:30 PM</p>
+          <p class="text-shadow-soft text-[11px] font-semibold text-emerald-100">Banquete jurásico</p>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-2">
+        <p class="text-shadow-soft text-xs font-extrabold tracking-wider text-emerald-100 uppercase">Lugar del evento</p>
+        <h3 class="text-shadow-hero font-display mt-1 text-2xl font-bold text-amber-300">📍 Salón Maguie</h3>
+        <p class="text-shadow-soft mt-1 text-xs font-semibold text-white/90">
+          Toca el botón para abrir la ruta directa en Google Maps
+        </p>
+
+        <a
+          href="https://maps.app.goo.gl/qEmeWRiWv4ueijC59?g_st=ac"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-orange-600 to-amber-500 px-6 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-black/35 transition hover:brightness-110 active:scale-95"
+        >
+          <span>🗺️</span> VER UBICACIÓN EN EL MAPA
+        </a>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: CONFIRMACIÓN DE ASISTENCIA (RSVP WHATSAPP) -->
+    <section class="dino-section text-center">
+      <div class="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-green-600/90 text-2xl text-white shadow-lg">
+        🐾
+      </div>
+      <h2 class="text-shadow-hero font-display text-2xl font-bold text-amber-200">Confirmar Asistencia</h2>
+      <p class="text-shadow-soft mt-1 text-xs font-semibold text-emerald-50">
+        Ayúdanos a tener listo tu lugar en la patrulla. Escribe tu nombre y confirma por WhatsApp:
+      </p>
+
+      <div class="mt-4 text-left">
+        <label for="guest-name" class="text-shadow-soft mb-1 block text-xs font-extrabold text-amber-200 uppercase">
+          Tu nombre o familia (opcional)
+        </label>
+        <input
+          id="guest-name"
+          type="text"
+          placeholder="Ej. Familia Pérez / Mateo"
+          class="w-full rounded-2xl border border-white/40 bg-white/90 px-4 py-3 text-sm font-bold text-stone-800 placeholder-stone-500 shadow-md focus:border-amber-300 focus:bg-white focus:outline-none"
+        />
+      </div>
+
+      <button
+        id="whatsapp-btn"
+        type="button"
+        class="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-green-700 to-emerald-600 px-6 py-3.5 text-sm font-extrabold text-white shadow-lg shadow-black/35 transition hover:brightness-110 active:scale-95 cursor-pointer"
+      >
+        <span>💬</span> CONFIRMAR POR WHATSAPP
+      </button>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="pb-4 text-center">
+      <p class="text-shadow-hero font-display inline-block px-4 py-2 text-lg font-bold text-amber-300">
+        ¡Te esperamos para rugir juntos! 🦖🎂
+      </p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
