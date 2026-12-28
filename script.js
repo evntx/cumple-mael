@@ -55,23 +55,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const tryPlayAudio = () => {
       audio.play().catch(() => {
-        // Si el navegador bloquea el autoplay con sonido, se activará en la primera interacción
+        // Bloqueado por política de autoplay hasta gesto del usuario
       });
     };
 
     tryPlayAudio();
 
+    const events = ['pointerdown', 'touchstart', 'keydown', 'scroll', 'wheel'];
+
     const unlockAudio = () => {
       audio.play().then(() => {
-        document.removeEventListener('pointerdown', unlockAudio);
-        document.removeEventListener('touchstart', unlockAudio);
-        document.removeEventListener('keydown', unlockAudio);
+        events.forEach((evt) => document.removeEventListener(evt, unlockAudio));
       }).catch(() => {});
     };
 
-    document.addEventListener('pointerdown', unlockAudio, { passive: true });
-    document.addEventListener('touchstart', unlockAudio, { passive: true });
-    document.addEventListener('keydown', unlockAudio);
+    events.forEach((evt) => {
+      const options = (evt === 'scroll' || evt === 'wheel' || evt === 'touchstart' || evt === 'pointerdown')
+        ? { passive: true }
+        : false;
+      document.addEventListener(evt, unlockAudio, options);
+    });
   }
 
   // ==========================================
