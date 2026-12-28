@@ -2,7 +2,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
   // 1. CONFIGURACIÓN DEL EVENTO DE MAEL
   // ==========================================
-  // Fecha objetivo: Viernes 15 de enero de 2027 a las 4:00 PM (16:00:00)
   const EVENT_DATE = new Date('2027-01-15T16:00:00').getTime();
   const WHATSAPP_PHONE = '523222062944';
 
@@ -14,7 +13,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const minutesEl = document.getElementById('cd-minutes');
   const secondsEl = document.getElementById('cd-seconds');
   const countdownContainer = document.getElementById('countdown-container');
-  const countdownMessage = document.getElementById('countdown-message');
 
   function padZero(num) {
     return String(num).padStart(2, '0');
@@ -26,11 +24,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (distance <= 0) {
       countdownContainer.innerHTML = `
-        <div class="col-span-4 rounded-2xl bg-gradient-to-r from-orange-600 to-amber-500 p-4 text-white shadow">
-          <p class="font-display text-2xl font-bold">¡HOY ES LA GRAN FIESTA DE MAEL! 🦖🎉</p>
+        <div class="col-span-4 rounded-2xl border-2 border-gold bg-gradient-to-r from-orange-adv to-gold p-4 text-bark shadow">
+          <p class="font-display text-2xl font-bold">¡HOY ES LA GRAN FIESTA DE MAEL!</p>
         </div>
       `;
-      countdownMessage.textContent = '¡Te esperamos en Salón Maguie desde las 4:00 PM!';
       return;
     }
 
@@ -49,30 +46,33 @@ document.addEventListener('DOMContentLoaded', () => {
   setInterval(updateCountdown, 1000);
 
   // ==========================================
-  // 3. CONTROL DE MÚSICA DE FONDO (bg_song.mp3)
+  // 3. MÚSICA DE FONDO AUTOMÁTICA EN LOOP
   // ==========================================
   const audio = document.getElementById('bg-audio');
-  const audioToggle = document.getElementById('audio-toggle');
-  const audioIcon = document.getElementById('audio-icon');
-  const audioLabel = document.getElementById('audio-label');
-  let isPlaying = false;
 
-  function setAudioUI(playing) {
-    isPlaying = playing;
-    audioIcon.textContent = playing ? '🔊' : '🔇';
-    audioLabel.textContent = playing ? 'Pausar' : 'Música';
+  if (audio) {
+    audio.loop = true;
+
+    const tryPlayAudio = () => {
+      audio.play().catch(() => {
+        // Si el navegador bloquea el autoplay con sonido, se activará en la primera interacción
+      });
+    };
+
+    tryPlayAudio();
+
+    const unlockAudio = () => {
+      audio.play().then(() => {
+        document.removeEventListener('pointerdown', unlockAudio);
+        document.removeEventListener('touchstart', unlockAudio);
+        document.removeEventListener('keydown', unlockAudio);
+      }).catch(() => {});
+    };
+
+    document.addEventListener('pointerdown', unlockAudio, { passive: true });
+    document.addEventListener('touchstart', unlockAudio, { passive: true });
+    document.addEventListener('keydown', unlockAudio);
   }
-
-  audioToggle.addEventListener('click', () => {
-    if (!isPlaying) {
-      audio.play()
-        .then(() => setAudioUI(true))
-        .catch(() => setAudioUI(false));
-    } else {
-      audio.pause();
-      setAudioUI(false);
-    }
-  });
 
   // ==========================================
   // 4. CONFIRMACIÓN POR WHATSAPP (RSVP)
@@ -83,8 +83,8 @@ document.addEventListener('DOMContentLoaded', () => {
   whatsappBtn.addEventListener('click', () => {
     const guestName = guestInput.value.trim();
     const intro = guestName
-      ? `¡Hola! Soy *${guestName}* 🐾🦖.`
-      : `¡Hola! 🐾🦖`;
+      ? `¡Hola! Soy *${guestName}*.`
+      : `¡Hola!`;
 
     const message = `${intro} Confirmo con mucha emoción mi asistencia al cumpleaños #4 de *Mael* (PAW Patrol: La Dino Película) el viernes 15 de enero de 2027 en *Salón Maguie*. ¡Ahí nos vemos!`;
     const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
