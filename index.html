@@ -28,8 +28,8 @@
     }
   </style>
 
-  <!-- Estilos complementarios (v=4 para evitar caché en Chrome móvil) -->
-  <link rel="stylesheet" href="style.css?v=4" />
+  <!-- Estilos complementarios (v=5 para evitar caché en Chrome móvil) -->
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body class="min-h-screen font-body text-white antialiased selection:bg-gold selection:text-bark">
 
@@ -37,14 +37,14 @@
   <audio id="bg-audio" src="bg_song.mp3" autoplay loop preload="auto"></audio>
 
   <!-- Contenedor principal estilo móvil centrado -->
-  <main class="mx-auto flex min-h-screen w-full max-w-[480px] flex-col gap-8 px-4 pt-8 pb-12">
+  <main class="mx-auto flex min-h-screen w-full max-w-[480px] flex-col gap-8 px-4 pt-8 pb-4">
 
     <!-- SECCIÓN 1: IDENTIDAD PRINCIPAL (LOGOTIPO PNG LOCAL SOBRE CABEZA DEL DINOSAURIO) -->
     <section class="dino-section flex justify-center pt-1 pb-2" aria-label="Logo Mael Cumple 4 Años">
       <img
         src="logo-mael.png"
         alt="MAEL Cumple 4 Años - PAW Patrol: La Dino Película"
-        class="dino-logo-img w-full max-w-[285px] h-auto object-contain drop-shadow-[0_12px_22px_rgba(0,0,0,0.72)]"
+        class="dino-logo-img w-full max-w-[330px] h-auto object-contain drop-shadow-[0_12px_22px_rgba(0,0,0,0.72)]"
       />
     </section>
 
@@ -122,7 +122,7 @@
           href="https://maps.app.goo.gl/qEmeWRiWv4ueijC59?g_st=ac"
           target="_blank"
           rel="noopener noreferrer"
-          class="cta-interactive cta-sheen mt-4 relative overflow-hidden inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-gold bg-gradient-to-b from-orange-adv to-[#cc5600] px-6 py-3.5 text-sm font-extrabold tracking-wide text-white ring-2 ring-gold/35 shadow-[0_5px_0_#4A2C18,0_10px_20px_rgba(0,0,0,0.5)] transition duration-200 hover:scale-[1.02] hover:brightness-110 active:translate-y-0.5 active:scale-[0.98]"
+          class="cta-interactive cta-breathe--orange cta-sheen mt-4 relative overflow-hidden inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-gold bg-gradient-to-b from-orange-adv to-[#cc5600] px-6 py-3.5 text-sm font-extrabold tracking-wide text-white ring-2 ring-gold/60 transition duration-200 hover:scale-[1.03] hover:brightness-110 active:translate-y-0.5 active:scale-[0.98]"
         >
           <span class="relative z-10 drop-shadow-[0_2px_0_#4A2C18]">VER UBICACIÓN EN EL MAPA</span>
         </a>
@@ -152,7 +152,7 @@
         <button
           id="whatsapp-btn"
           type="button"
-          class="cta-interactive cta-sheen mt-4 relative overflow-hidden inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-gold bg-gradient-to-b from-jungle to-[#235917] px-6 py-3.5 text-sm font-extrabold tracking-wide text-white ring-2 ring-gold/35 shadow-[0_5px_0_#26150b,0_10px_20px_rgba(0,0,0,0.5)] transition duration-200 hover:scale-[1.02] hover:brightness-110 active:translate-y-0.5 active:scale-[0.98] cursor-pointer"
+          class="cta-interactive cta-breathe--jungle cta-sheen mt-4 relative overflow-hidden inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-gold bg-gradient-to-b from-jungle to-[#235917] px-6 py-3.5 text-sm font-extrabold tracking-wide text-white ring-2 ring-gold/60 transition duration-200 hover:scale-[1.03] hover:brightness-110 active:translate-y-0.5 active:scale-[0.98] cursor-pointer"
         >
           <span class="relative z-10 drop-shadow-[0_2px_0_#26150b]">CONFIRMAR POR WHATSAPP</span>
         </button>
@@ -160,7 +160,7 @@
     </section>
 
     <!-- PIE DE PÁGINA -->
-    <footer class="pb-4 text-center">
+    <footer class="-mt-4 pb-1 text-center">
       <div class="flex justify-center">
         <img
           src="texto-03.png"
