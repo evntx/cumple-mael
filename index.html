@@ -43,7 +43,7 @@
     aria-label="Reproducir o pausar música"
     class="fixed top-4 right-4 z-50 flex items-center gap-2 rounded-full border-2 border-gold bg-bark/95 px-4 py-2 text-xs font-extrabold tracking-wide text-gold shadow-[0_4px_0_#26150b,0_8px_16px_rgba(0,0,0,0.5)] backdrop-blur-sm transition hover:scale-105 active:scale-95 cursor-pointer"
   >
-    <span id="audio-icon" class="text-base">🔇</span>
+    <span id="audio-icon" aria-hidden="true"></span>
     <span id="audio-label">Música</span>
   </button>
 
@@ -63,7 +63,6 @@
     <section class="dino-section text-center">
       <div class="mb-3 flex justify-center">
         <h2 class="inline-flex items-center gap-2 rounded-full border-2 border-gold bg-bark/90 px-5 py-1.5 font-display text-xl font-bold text-gold shadow-[0_4px_0_#26150b,0_8px_16px_rgba(0,0,0,0.45)] backdrop-blur-sm">
-          <span aria-hidden="true">⏳</span>
           <span>Falta muy poco para el rescate</span>
         </h2>
       </div>
@@ -110,12 +109,12 @@
       <!-- Placas de madera rústica con alto contraste para Llegada y Comida -->
       <div class="mt-5 grid grid-cols-2 gap-3 text-center">
         <div class="rounded-2xl border-2 border-cream/70 bg-gradient-to-b from-bark/90 to-[#2e1a0d]/95 px-3 py-4 shadow-[0_5px_0_#1e1008,0_10px_18px_rgba(0,0,0,0.45)] backdrop-blur-sm">
-          <p class="text-xs font-extrabold uppercase tracking-wider text-gold">🎈 Llegada</p>
+          <p class="text-xs font-extrabold uppercase tracking-wider text-gold">Llegada</p>
           <p class="font-display mt-1 text-2xl font-bold leading-tight text-white drop-shadow-[0_2px_0_#26150b]">Desde 4:00 PM</p>
           <p class="mt-1 text-xs font-bold text-cream">Recepción y juegos</p>
         </div>
         <div class="rounded-2xl border-2 border-cream/70 bg-gradient-to-b from-bark/90 to-[#2e1a0d]/95 px-3 py-4 shadow-[0_5px_0_#1e1008,0_10px_18px_rgba(0,0,0,0.45)] backdrop-blur-sm">
-          <p class="text-xs font-extrabold uppercase tracking-wider text-gold">🍽️ Comida</p>
+          <p class="text-xs font-extrabold uppercase tracking-wider text-gold">Comida</p>
           <p class="font-display mt-1 text-2xl font-bold leading-tight text-white drop-shadow-[0_2px_0_#26150b]">A partir 5:30 PM</p>
           <p class="mt-1 text-xs font-bold text-cream">Banquete jurásico</p>
         </div>
@@ -136,7 +135,7 @@
           rel="noopener noreferrer"
           class="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-gold bg-gradient-to-b from-orange-adv to-[#cc5600] px-6 py-3.5 text-sm font-extrabold tracking-wide text-white shadow-[0_5px_0_#4A2C18,0_10px_20px_rgba(0,0,0,0.5)] transition hover:brightness-110 active:translate-y-0.5 active:scale-[0.99]"
         >
-          <span>🗺️</span> <span class="drop-shadow-[0_2px_0_#4A2C18]">VER UBICACIÓN EN EL MAPA</span>
+          <span class="drop-shadow-[0_2px_0_#4A2C18]">VER UBICACIÓN EN EL MAPA</span>
         </a>
       </div>
     </section>
@@ -144,9 +143,6 @@
     <!-- SECCIÓN 4: CONFIRMACIÓN DE ASISTENCIA (RSVP WHATSAPP) -->
     <section class="dino-section text-center">
       <div class="rounded-3xl border-2 border-gold/70 bg-bark/80 px-5 py-6 shadow-[0_8px_24px_rgba(0,0,0,0.55)] backdrop-blur-md">
-        <div class="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full border-2 border-gold bg-gradient-to-b from-jungle to-[#245c18] text-2xl text-white shadow-[0_4px_0_#26150b]">
-          🐾
-        </div>
         <h2 class="font-display text-2xl font-bold text-gold drop-shadow-[0_2px_0_#26150b]">Confirmar Asistencia</h2>
         <p class="mt-1 text-xs font-bold leading-relaxed text-cream">
           Ayúdanos a tener listo tu lugar en la patrulla. Escribe tu nombre y confirma por WhatsApp:
@@ -169,7 +165,7 @@
           type="button"
           class="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-gold bg-gradient-to-b from-jungle to-[#235917] px-6 py-3.5 text-sm font-extrabold tracking-wide text-white shadow-[0_5px_0_#26150b,0_10px_20px_rgba(0,0,0,0.5)] transition hover:brightness-110 active:translate-y-0.5 active:scale-[0.99] cursor-pointer"
         >
-          <span>💬</span> <span class="drop-shadow-[0_2px_0_#26150b]">CONFIRMAR POR WHATSAPP</span>
+          <span class="drop-shadow-[0_2px_0_#26150b]">CONFIRMAR POR WHATSAPP</span>
         </button>
       </div>
     </section>
@@ -177,7 +173,7 @@
     <!-- PIE DE PÁGINA -->
     <footer class="pb-4 text-center">
       <p class="inline-block rounded-full border-2 border-gold/60 bg-bark/85 px-5 py-2 font-display text-base font-bold text-gold shadow-[0_4px_0_#26150b,0_8px_16px_rgba(0,0,0,0.45)] backdrop-blur-sm">
-        ¡Te esperamos para rugir juntos! 🦖🎂
+        ¡Te esperamos para rugir juntos!
       </p>
     </footer>
 
