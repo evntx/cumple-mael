@@ -14,61 +14,77 @@
   <!-- Tailwind CSS v4.3 (Browser CDN listo para GitHub Pages) -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
-  <!-- Estilos personalizados y variables de la Guía de Estilo -->
-  <link rel="stylesheet" href="style.css" />
+  <!-- Tema de la Guía de Estilo directamente en Tailwind CSS v4 -->
+  <style type="text/tailwindcss">
+    @theme {
+      --color-gold: #FFC212;
+      --color-orange-adv: #FF7400;
+      --color-blue-pre: #164F94;
+      --color-cream: #E8CE9D;
+      --color-bark: #4A2C18;
+      --color-jungle: #3A8C28;
+      --font-display: "Fredoka", sans-serif;
+      --font-body: "Nunito", sans-serif;
+    }
+  </style>
+
+  <!-- Estilos complementarios (v=2 para evitar caché en Chrome móvil) -->
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
-<body class="min-h-screen text-white antialiased selection:bg-[#FFC212] selection:text-[#4A2C18]">
+<body class="min-h-screen font-body text-white antialiased selection:bg-gold selection:text-bark">
 
   <!-- Audio de fondo local -->
   <audio id="bg-audio" src="bg_song.mp3" loop preload="auto"></audio>
 
-  <!-- Botón flotante de música (estilo señalética/insignia) -->
+  <!-- Botón flotante de música (estilo señalética) -->
   <button
     id="audio-toggle"
     type="button"
     aria-label="Reproducir o pausar música"
-    class="guide-badge fixed top-4 right-4 z-50 flex items-center gap-2 rounded-full px-4 py-2 text-xs font-extrabold tracking-wide transition hover:scale-105 active:scale-95 cursor-pointer"
+    class="fixed top-4 right-4 z-50 flex items-center gap-2 rounded-full border-2 border-gold bg-bark/95 px-4 py-2 text-xs font-extrabold tracking-wide text-gold shadow-[0_4px_0_#26150b,0_8px_16px_rgba(0,0,0,0.5)] backdrop-blur-sm transition hover:scale-105 active:scale-95 cursor-pointer"
   >
     <span id="audio-icon" class="text-base">🔇</span>
     <span id="audio-label">Música</span>
   </button>
 
   <!-- Contenedor principal estilo móvil centrado -->
-  <main class="mx-auto flex min-h-screen w-full max-w-[480px] flex-col gap-9 px-5 py-12">
+  <main class="mx-auto flex min-h-screen w-full max-w-[480px] flex-col gap-8 px-4 py-12">
 
     <!-- SECCIÓN 1: IDENTIDAD PRINCIPAL (LOGOTIPO PNG LOCAL) -->
     <section class="dino-section flex justify-center pt-2" aria-label="Logo Mael Cumple 4 Años">
       <img
         src="logo-mael.png"
         alt="MAEL Cumple 4 Años - PAW Patrol: La Dino Película"
-        class="dino-logo-img w-full max-w-[260px] h-auto object-contain drop-shadow-[0_12px_22px_rgba(0,0,0,0.65)]"
+        class="dino-logo-img w-full max-w-[260px] h-auto object-contain drop-shadow-[0_12px_22px_rgba(0,0,0,0.7)]"
       />
     </section>
 
     <!-- SECCIÓN 2: CUENTA REGRESIVA -->
     <section class="dino-section text-center">
-      <div class="mb-3 flex items-center justify-center gap-2">
-        <span class="text-xl" aria-hidden="true">⏳</span>
-        <h2 class="guide-title font-display text-2xl font-bold">Falta muy poco para el rescate</h2>
+      <div class="mb-3 flex justify-center">
+        <h2 class="inline-flex items-center gap-2 rounded-full border-2 border-gold bg-bark/90 px-5 py-1.5 font-display text-xl font-bold text-gold shadow-[0_4px_0_#26150b,0_8px_16px_rgba(0,0,0,0.45)] backdrop-blur-sm">
+          <span aria-hidden="true">⏳</span>
+          <span>Falta muy poco para el rescate</span>
+        </h2>
       </div>
 
-      <!-- Contadores con estética de piedra/madera y bisel azul prehistórico -->
+      <!-- Contadores con alto contraste, bisel azul prehistórico y fondo sólido/translúcido -->
       <div id="countdown-container" class="mt-4 grid grid-cols-4 gap-2">
-        <div class="guide-counter guide-counter--jungle rounded-2xl p-2.5 text-white">
-          <span id="cd-days" class="font-display block text-2xl font-bold text-[#FFC212]">00</span>
-          <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#E8CE9D]">Días</span>
+        <div class="rounded-2xl border-2 border-blue-pre bg-gradient-to-b from-jungle/95 to-[#1f4f16]/95 p-2.5 text-white shadow-[0_4px_0_#0d2f59,0_8px_14px_rgba(0,0,0,0.5)] backdrop-blur-sm">
+          <span id="cd-days" class="font-display block text-2xl font-bold text-gold drop-shadow-[0_2px_0_#26150b]">00</span>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-cream">Días</span>
         </div>
-        <div class="guide-counter guide-counter--blue rounded-2xl p-2.5 text-white">
-          <span id="cd-hours" class="font-display block text-2xl font-bold text-[#FFC212]">00</span>
-          <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#E8CE9D]">Horas</span>
+        <div class="rounded-2xl border-2 border-blue-pre bg-gradient-to-b from-blue-pre/95 to-[#0d2f59]/95 p-2.5 text-white shadow-[0_4px_0_#0d2f59,0_8px_14px_rgba(0,0,0,0.5)] backdrop-blur-sm">
+          <span id="cd-hours" class="font-display block text-2xl font-bold text-gold drop-shadow-[0_2px_0_#26150b]">00</span>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-cream">Horas</span>
         </div>
-        <div class="guide-counter guide-counter--orange rounded-2xl p-2.5 text-white">
-          <span id="cd-minutes" class="font-display block text-2xl font-bold text-[#FFC212]">00</span>
-          <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#E8CE9D]">Min</span>
+        <div class="rounded-2xl border-2 border-blue-pre bg-gradient-to-b from-orange-adv/95 to-[#ad4800]/95 p-2.5 text-white shadow-[0_4px_0_#0d2f59,0_8px_14px_rgba(0,0,0,0.5)] backdrop-blur-sm">
+          <span id="cd-minutes" class="font-display block text-2xl font-bold text-gold drop-shadow-[0_2px_0_#26150b]">00</span>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-cream">Min</span>
         </div>
-        <div class="guide-counter guide-counter--wood rounded-2xl p-2.5 text-white">
-          <span id="cd-seconds" class="font-display block text-2xl font-bold text-[#FFC212]">00</span>
-          <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#E8CE9D]">Seg</span>
+        <div class="rounded-2xl border-2 border-blue-pre bg-gradient-to-b from-[#6b4124]/95 to-bark/95 p-2.5 text-white shadow-[0_4px_0_#0d2f59,0_8px_14px_rgba(0,0,0,0.5)] backdrop-blur-sm">
+          <span id="cd-seconds" class="font-display block text-2xl font-bold text-gold drop-shadow-[0_2px_0_#26150b]">00</span>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-cream">Seg</span>
         </div>
       </div>
 
@@ -76,41 +92,41 @@
         <img
           src="texto-01.png"
           alt="Cachorros llamada de emergencia es tiempo de celebrar"
-          class="w-full max-w-[330px] h-auto object-contain drop-shadow-[0_8px_16px_rgba(0,0,0,0.6)]"
+          class="w-full max-w-[330px] h-auto object-contain drop-shadow-[0_8px_16px_rgba(0,0,0,0.65)]"
         />
       </div>
     </section>
 
     <!-- SECCIÓN 3: FECHA, HORARIOS Y UBICACIÓN -->
     <section class="dino-section text-center">
-      <div class="mt-2 flex justify-center py-2">
+      <div class="mt-1 flex justify-center py-2">
         <img
           src="fecha.png"
           alt="Viernes 15 Enero 2027 - PAW Patrol Dino Rescate"
-          class="w-full max-w-[440px] h-auto object-contain drop-shadow-[0_12px_22px_rgba(0,0,0,0.65)]"
+          class="w-full max-w-[440px] h-auto object-contain drop-shadow-[0_12px_22px_rgba(0,0,0,0.7)]"
         />
       </div>
 
-      <!-- Carteles tipográficos de llegada y comida -->
-      <div class="mt-6 grid grid-cols-2 gap-4 text-center">
-        <div class="guide-wood-plate rounded-2xl px-3 py-4">
-          <p class="guide-sub-label text-xs font-extrabold uppercase tracking-wider text-[#FFC212]">🎈 Llegada</p>
-          <p class="guide-title font-display mt-1 text-2xl font-bold leading-tight text-white">Desde 4:00 PM</p>
-          <p class="guide-sub-label mt-1 text-xs font-bold text-[#E8CE9D]">Recepción y juegos</p>
+      <!-- Placas de madera rústica con alto contraste para Llegada y Comida -->
+      <div class="mt-5 grid grid-cols-2 gap-3 text-center">
+        <div class="rounded-2xl border-2 border-cream/70 bg-gradient-to-b from-bark/90 to-[#2e1a0d]/95 px-3 py-4 shadow-[0_5px_0_#1e1008,0_10px_18px_rgba(0,0,0,0.45)] backdrop-blur-sm">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-gold">🎈 Llegada</p>
+          <p class="font-display mt-1 text-2xl font-bold leading-tight text-white drop-shadow-[0_2px_0_#26150b]">Desde 4:00 PM</p>
+          <p class="mt-1 text-xs font-bold text-cream">Recepción y juegos</p>
         </div>
-        <div class="guide-wood-plate rounded-2xl px-3 py-4">
-          <p class="guide-sub-label text-xs font-extrabold uppercase tracking-wider text-[#FFC212]">🍽️ Comida</p>
-          <p class="guide-title font-display mt-1 text-2xl font-bold leading-tight text-white">A partir 5:30 PM</p>
-          <p class="guide-sub-label mt-1 text-xs font-bold text-[#E8CE9D]">Banquete jurásico</p>
+        <div class="rounded-2xl border-2 border-cream/70 bg-gradient-to-b from-bark/90 to-[#2e1a0d]/95 px-3 py-4 shadow-[0_5px_0_#1e1008,0_10px_18px_rgba(0,0,0,0.45)] backdrop-blur-sm">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-gold">🍽️ Comida</p>
+          <p class="font-display mt-1 text-2xl font-bold leading-tight text-white drop-shadow-[0_2px_0_#26150b]">A partir 5:30 PM</p>
+          <p class="mt-1 text-xs font-bold text-cream">Banquete jurásico</p>
         </div>
       </div>
 
-      <div class="mt-7 pt-1">
+      <div class="mt-6 pt-1">
         <div class="flex justify-center">
           <img
             src="texto-02.png"
             alt="Lugar de la fiesta MAGUIE Eventos"
-            class="w-full max-w-[340px] h-auto object-contain drop-shadow-[0_8px_18px_rgba(0,0,0,0.6)]"
+            class="w-full max-w-[340px] h-auto object-contain drop-shadow-[0_8px_18px_rgba(0,0,0,0.65)]"
           />
         </div>
 
@@ -118,47 +134,49 @@
           href="https://maps.app.goo.gl/qEmeWRiWv4ueijC59?g_st=ac"
           target="_blank"
           rel="noopener noreferrer"
-          class="guide-cta-orange mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-extrabold tracking-wide text-white transition hover:brightness-110 active:scale-95"
+          class="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-gold bg-gradient-to-b from-orange-adv to-[#cc5600] px-6 py-3.5 text-sm font-extrabold tracking-wide text-white shadow-[0_5px_0_#4A2C18,0_10px_20px_rgba(0,0,0,0.5)] transition hover:brightness-110 active:translate-y-0.5 active:scale-[0.99]"
         >
-          <span>🗺️</span> VER UBICACIÓN EN EL MAPA
+          <span>🗺️</span> <span class="drop-shadow-[0_2px_0_#4A2C18]">VER UBICACIÓN EN EL MAPA</span>
         </a>
       </div>
     </section>
 
     <!-- SECCIÓN 4: CONFIRMACIÓN DE ASISTENCIA (RSVP WHATSAPP) -->
     <section class="dino-section text-center">
-      <div class="guide-medallion mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full text-2xl text-white">
-        🐾
-      </div>
-      <h2 class="guide-title font-display text-2xl font-bold">Confirmar Asistencia</h2>
-      <p class="guide-sub-label mt-1 text-xs font-bold text-[#E8CE9D]">
-        Ayúdanos a tener listo tu lugar en la patrulla. Escribe tu nombre y confirma por WhatsApp:
-      </p>
+      <div class="rounded-3xl border-2 border-gold/70 bg-bark/80 px-5 py-6 shadow-[0_8px_24px_rgba(0,0,0,0.55)] backdrop-blur-md">
+        <div class="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-full border-2 border-gold bg-gradient-to-b from-jungle to-[#245c18] text-2xl text-white shadow-[0_4px_0_#26150b]">
+          🐾
+        </div>
+        <h2 class="font-display text-2xl font-bold text-gold drop-shadow-[0_2px_0_#26150b]">Confirmar Asistencia</h2>
+        <p class="mt-1 text-xs font-bold leading-relaxed text-cream">
+          Ayúdanos a tener listo tu lugar en la patrulla. Escribe tu nombre y confirma por WhatsApp:
+        </p>
 
-      <div class="mt-4 text-left">
-        <label for="guest-name" class="guide-sub-label mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-[#FFC212]">
-          Tu nombre o familia (opcional)
-        </label>
-        <input
-          id="guest-name"
-          type="text"
-          placeholder="Ej. Familia Pérez / Mateo"
-          class="guide-input w-full rounded-2xl px-4 py-3 text-sm font-bold focus:outline-none"
-        />
-      </div>
+        <div class="mt-4 text-left">
+          <label for="guest-name" class="mb-1.5 block text-xs font-extrabold uppercase tracking-wider text-gold">
+            Tu nombre o familia (opcional)
+          </label>
+          <input
+            id="guest-name"
+            type="text"
+            placeholder="Ej. Familia Pérez / Mateo"
+            class="w-full rounded-2xl border-2 border-bark bg-cream px-4 py-3 text-sm font-extrabold text-bark placeholder:text-bark/65 shadow-inner focus:border-gold focus:bg-[#f6e7c8] focus:outline-none"
+          />
+        </div>
 
-      <button
-        id="whatsapp-btn"
-        type="button"
-        class="guide-cta-jungle mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-extrabold tracking-wide text-white transition hover:brightness-110 active:scale-95 cursor-pointer"
-      >
-        <span>💬</span> CONFIRMAR POR WHATSAPP
-      </button>
+        <button
+          id="whatsapp-btn"
+          type="button"
+          class="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-gold bg-gradient-to-b from-jungle to-[#235917] px-6 py-3.5 text-sm font-extrabold tracking-wide text-white shadow-[0_5px_0_#26150b,0_10px_20px_rgba(0,0,0,0.5)] transition hover:brightness-110 active:translate-y-0.5 active:scale-[0.99] cursor-pointer"
+        >
+          <span>💬</span> <span class="drop-shadow-[0_2px_0_#26150b]">CONFIRMAR POR WHATSAPP</span>
+        </button>
+      </div>
     </section>
 
     <!-- PIE DE PÁGINA -->
     <footer class="pb-4 text-center">
-      <p class="guide-title font-display inline-block px-4 py-2 text-lg font-bold text-[#FFC212]">
+      <p class="inline-block rounded-full border-2 border-gold/60 bg-bark/85 px-5 py-2 font-display text-base font-bold text-gold shadow-[0_4px_0_#26150b,0_8px_16px_rgba(0,0,0,0.45)] backdrop-blur-sm">
         ¡Te esperamos para rugir juntos! 🦖🎂
       </p>
     </footer>
