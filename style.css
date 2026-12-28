@@ -52,13 +52,30 @@ body {
   animation-delay: -2.6s;
 }
 
-/* Señal sutil de interactividad en botones CTA (respiración + destello) */
-@keyframes ctaBreathe {
+/* Respiración nítida y más perceptible en botones CTA (escala + borde sólido + sombra firme) */
+@keyframes ctaBreatheOrange {
   0%, 100% {
-    box-shadow: 0 5px 0 #4A2C18, 0 0 0 0 rgba(255, 194, 18, 0.32);
+    transform: scale(1);
+    border-color: #FFC212;
+    box-shadow: 0 5px 0 #4A2C18, 0 0 0 2px rgba(255, 194, 18, 0.45);
   }
   50% {
-    box-shadow: 0 5px 0 #4A2C18, 0 0 18px 3px rgba(255, 194, 18, 0.45);
+    transform: scale(1.035);
+    border-color: #FFF0A8;
+    box-shadow: 0 7px 0 #4A2C18, 0 0 0 4px rgba(255, 194, 18, 0.9);
+  }
+}
+
+@keyframes ctaBreatheJungle {
+  0%, 100% {
+    transform: scale(1);
+    border-color: #FFC212;
+    box-shadow: 0 5px 0 #26150b, 0 0 0 2px rgba(255, 194, 18, 0.45);
+  }
+  50% {
+    transform: scale(1.035);
+    border-color: #FFF0A8;
+    box-shadow: 0 7px 0 #26150b, 0 0 0 4px rgba(255, 194, 18, 0.9);
   }
 }
 
@@ -71,8 +88,16 @@ body {
   }
 }
 
-.cta-interactive {
-  animation: ctaBreathe 2.8s ease-in-out infinite;
+.cta-breathe--orange {
+  animation: ctaBreatheOrange 1.8s ease-in-out infinite;
+}
+
+.cta-breathe--jungle {
+  animation: ctaBreatheJungle 1.8s ease-in-out infinite;
+}
+
+.cta-interactive:hover {
+  animation-play-state: paused;
 }
 
 .cta-sheen::after {
@@ -83,16 +108,17 @@ body {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 255, 255, 0.28),
+    rgba(255, 255, 255, 0.36),
     transparent
   );
-  animation: sheenSweep 3.8s ease-in-out infinite;
+  animation: sheenSweep 3.2s ease-in-out infinite;
   pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .dino-logo-img,
-  .cta-interactive,
+  .cta-breathe--orange,
+  .cta-breathe--jungle,
   .cta-sheen::after {
     animation: none;
   }
