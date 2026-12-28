@@ -28,8 +28,8 @@
     }
   </style>
 
-  <!-- Estilos complementarios (v=2 para evitar caché en Chrome móvil) -->
-  <link rel="stylesheet" href="style.css?v=2" />
+  <!-- Estilos complementarios (v=3 para evitar caché en Chrome móvil) -->
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body class="min-h-screen font-body text-white antialiased selection:bg-gold selection:text-bark">
 
@@ -37,19 +37,19 @@
   <audio id="bg-audio" src="bg_song.mp3" autoplay loop preload="auto"></audio>
 
   <!-- Contenedor principal estilo móvil centrado -->
-  <main class="mx-auto flex min-h-screen w-full max-w-[480px] flex-col gap-8 px-4 py-12">
+  <main class="mx-auto flex min-h-screen w-full max-w-[480px] flex-col gap-8 px-4 pt-8 pb-12">
 
-    <!-- SECCIÓN 1: IDENTIDAD PRINCIPAL (LOGOTIPO PNG LOCAL) -->
-    <section class="dino-section flex justify-center pt-2" aria-label="Logo Mael Cumple 4 Años">
+    <!-- SECCIÓN 1: IDENTIDAD PRINCIPAL (LOGOTIPO PNG LOCAL SOBRE CABEZA DEL DINOSAURIO) -->
+    <section class="dino-section flex justify-center pt-1 pb-2" aria-label="Logo Mael Cumple 4 Años">
       <img
         src="logo-mael.png"
         alt="MAEL Cumple 4 Años - PAW Patrol: La Dino Película"
-        class="dino-logo-img w-full max-w-[260px] h-auto object-contain drop-shadow-[0_12px_22px_rgba(0,0,0,0.7)]"
+        class="dino-logo-img w-full max-w-[205px] h-auto object-contain drop-shadow-[0_12px_22px_rgba(0,0,0,0.72)]"
       />
     </section>
 
-    <!-- SECCIÓN 2: CUENTA REGRESIVA -->
-    <section class="dino-section text-center">
+    <!-- SECCIÓN 2: CUENTA REGRESIVA (DESPLAZADA HACIA ABAJO PARA DESCUBRIR A LOS CACHORROS) -->
+    <section class="dino-section mt-24 pt-6 text-center">
       <div class="mb-3 flex justify-center">
         <h2 class="inline-flex items-center gap-2 rounded-full border-2 border-gold bg-bark/90 px-5 py-1.5 font-display text-xl font-bold text-gold shadow-[0_4px_0_#26150b,0_8px_16px_rgba(0,0,0,0.45)] backdrop-blur-sm">
           <span>Falta muy poco para el rescate</span>
@@ -76,7 +76,7 @@
         </div>
       </div>
 
-      <div class="mt-5 flex justify-center">
+      <div class="mt-6 flex justify-center">
         <img
           src="texto-01.png"
           alt="Cachorros llamada de emergencia es tiempo de celebrar"
