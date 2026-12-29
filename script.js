@@ -85,8 +85,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   whatsappBtn.addEventListener('click', () => {
     const guestName = guestInput.value.trim();
-    const baseMessage = '¡Hola! Confirmo mi asistencia al cumple de Mael. ¡Ahí nos vemos!';
-    const message = guestName ? `${baseMessage} (${guestName})` : baseMessage;
+    const intro = guestName
+      ? `¡Hola! Soy *${guestName}*.`
+      : '¡Hola!';
+
+    const message = `${intro} Confirmo mi asistencia al cumple de Mael. ¡Ahí nos vemos!`;
     const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
 
     window.open(url, '_blank', 'noopener,noreferrer');
