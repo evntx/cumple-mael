@@ -52,17 +52,17 @@ body {
   animation-delay: -2.6s;
 }
 
-/* Respiración nítida y desfasada entre los botones CTA */
+/* Respiración sutil y con desfase corto entre los botones CTA */
 @keyframes ctaBreatheOrange {
   0%, 100% {
     transform: scale(1);
     border-color: #FFC212;
-    box-shadow: 0 5px 0 #4A2C18, 0 0 0 2px rgba(255, 194, 18, 0.45);
+    box-shadow: 0 5px 0 #4A2C18, 0 0 0 2px rgba(255, 194, 18, 0.35);
   }
   50% {
-    transform: scale(1.035);
-    border-color: #FFF0A8;
-    box-shadow: 0 7px 0 #4A2C18, 0 0 0 4px rgba(255, 194, 18, 0.9);
+    transform: scale(1.018);
+    border-color: #FFE484;
+    box-shadow: 0 6px 0 #4A2C18, 0 0 0 3px rgba(255, 194, 18, 0.65);
   }
 }
 
@@ -70,12 +70,12 @@ body {
   0%, 100% {
     transform: scale(1);
     border-color: #FFC212;
-    box-shadow: 0 5px 0 #26150b, 0 0 0 2px rgba(255, 194, 18, 0.45);
+    box-shadow: 0 5px 0 #26150b, 0 0 0 2px rgba(255, 194, 18, 0.35);
   }
   50% {
-    transform: scale(1.035);
-    border-color: #FFF0A8;
-    box-shadow: 0 7px 0 #26150b, 0 0 0 4px rgba(255, 194, 18, 0.9);
+    transform: scale(1.018);
+    border-color: #FFE484;
+    box-shadow: 0 6px 0 #26150b, 0 0 0 3px rgba(255, 194, 18, 0.65);
   }
 }
 
@@ -94,7 +94,7 @@ body {
 
 .cta-breathe--jungle {
   animation: ctaBreatheJungle 1.8s ease-in-out infinite;
-  animation-delay: -0.9s;
+  animation-delay: -0.35s;
 }
 
 .cta-interactive:hover {
@@ -109,7 +109,7 @@ body {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 255, 255, 0.36),
+    rgba(255, 255, 255, 0.32),
     transparent
   );
   animation: sheenSweep 3.2s ease-in-out infinite;
@@ -117,7 +117,7 @@ body {
 }
 
 .cta-breathe--jungle.cta-sheen::after {
-  animation-delay: -1.6s;
+  animation-delay: -0.65s;
 }
 
 @media (prefers-reduced-motion: reduce) {
