@@ -52,7 +52,7 @@ body {
   animation-delay: -2.6s;
 }
 
-/* Respiración nítida y más perceptible en botones CTA (escala + borde sólido + sombra firme) */
+/* Respiración nítida y desfasada entre los botones CTA */
 @keyframes ctaBreatheOrange {
   0%, 100% {
     transform: scale(1);
@@ -94,6 +94,7 @@ body {
 
 .cta-breathe--jungle {
   animation: ctaBreatheJungle 1.8s ease-in-out infinite;
+  animation-delay: -0.9s;
 }
 
 .cta-interactive:hover {
@@ -113,6 +114,10 @@ body {
   );
   animation: sheenSweep 3.2s ease-in-out infinite;
   pointer-events: none;
+}
+
+.cta-breathe--jungle.cta-sheen::after {
+  animation-delay: -1.6s;
 }
 
 @media (prefers-reduced-motion: reduce) {
