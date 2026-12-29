@@ -52,17 +52,17 @@ body {
   animation-delay: -2.6s;
 }
 
-/* Respiración sutil y con desfase corto entre los botones CTA */
+/* Respiración sutil, ligeramente difuminada y con desfase corto entre los botones CTA */
 @keyframes ctaBreatheOrange {
   0%, 100% {
     transform: scale(1);
     border-color: #FFC212;
-    box-shadow: 0 5px 0 #4A2C18, 0 0 0 2px rgba(255, 194, 18, 0.35);
+    box-shadow: 0 5px 0 #4A2C18, 0 0 8px 1px rgba(255, 194, 18, 0.25);
   }
   50% {
     transform: scale(1.018);
     border-color: #FFE484;
-    box-shadow: 0 6px 0 #4A2C18, 0 0 0 3px rgba(255, 194, 18, 0.65);
+    box-shadow: 0 6px 0 #4A2C18, 0 0 16px 4px rgba(255, 194, 18, 0.55);
   }
 }
 
@@ -70,12 +70,12 @@ body {
   0%, 100% {
     transform: scale(1);
     border-color: #FFC212;
-    box-shadow: 0 5px 0 #26150b, 0 0 0 2px rgba(255, 194, 18, 0.35);
+    box-shadow: 0 5px 0 #26150b, 0 0 8px 1px rgba(255, 194, 18, 0.25);
   }
   50% {
     transform: scale(1.018);
     border-color: #FFE484;
-    box-shadow: 0 6px 0 #26150b, 0 0 0 3px rgba(255, 194, 18, 0.65);
+    box-shadow: 0 6px 0 #26150b, 0 0 16px 4px rgba(255, 194, 18, 0.55);
   }
 }
 
